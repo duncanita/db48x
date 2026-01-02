@@ -1239,7 +1239,7 @@ COMPLEX_BODY(acosh)
 //   Complex implementation of acosh
 // ----------------------------------------------------------------------------
 {
-    // asinh(z) = ln(z + sqrt(z^2 - 1))
+    // acosh(z) = ln(z + sqrt(z^2 - 1))
     complex_g one = complex::make(1, 0);
     return complex::ln(z + complex::sqrt(z*z - one));
 }
