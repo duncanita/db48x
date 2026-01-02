@@ -189,7 +189,10 @@ size_t runtime::available()
 // ----------------------------------------------------------------------------
 {
     size_t aboveTemps = Editing + Scratch + redzone;
-    return (byte *) Stack - (byte *) Temporaries - aboveTemps;
+    size_t space = (byte *) Stack - (byte *) Temporaries;
+    if (space <= aboveTemps)
+        return 0;
+    return space - aboveTemps;
 }
 
 
