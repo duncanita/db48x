@@ -273,6 +273,8 @@ object_p directory::store(object_g name, object_g value)
 
         // Clone any value in the stack that points to the existing value
         rt.clone_global(evalue, es);
+        if (rt.error())
+            return nullptr;  // OOM during clone
 
         // Move memory above storage if necessary
         if (vs != es)
@@ -626,6 +628,8 @@ size_t directory::purge(object_p name)
         size_t   old    = leb128<size_t>(body); // Old size of directory
 
         rt.clone_global(value, vs);
+        if (rt.error())
+            return 0;  // OOM during clone
         rt.move_globals(name, name + purged);
 
         if (old < purged)

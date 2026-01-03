@@ -997,7 +997,14 @@ object_p runtime::clone_global(object_p global, size_t sz)
         if (*s >= global && *s < global + sz)
         {
             if (!cloned)
+            {
                 cloned = clone(global);
+                if (!cloned)
+                {
+                    out_of_memory_error();
+                    return nullptr;
+                }
+            }
             *s = cloned + (*s - global);
         }
     }
